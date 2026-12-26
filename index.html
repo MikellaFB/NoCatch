@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="No Catch помогает находить рискованные условия в договорах и объясняет их простыми словами.">
+  <title>No Catch — проверь договор до подписания</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span>No Catch</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="checker.html">Анализ</a>
+        <a href="#about">О проекте</a>
+        <a href="#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>No <span>Catch.</span></h1>
+          <p class="lead">Проверь договор до того, как подписать. Найди спорные условия, пойми возможные последствия и узнай, на что стоит обратить внимание.</p>
+          <div class="actions">
+            <a class="btn" href="checker.html">Проверить договор <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#about">О проекте</a>
+          </div>
+          <p class="hero-note">Для договоров и оферт по праву РФ</p>
+        </div>
+
+        <figure class="card preview" aria-label="Пример разбора договора">
+          <figcaption class="card-head"><span>Как выглядит разбор</span><span class="preview-kicker">Пример</span></figcaption>
+          <div class="preview-body">
+            <p class="preview-file"><span class="file-badge">PDF</span><span>Договор оказания услуг.pdf</span></p>
+            <div class="preview-divider"></div>
+            <p class="preview-caption">Фрагмент проверки</p>
+            <div class="preview-note warning"><strong>Обрати внимание</strong>Условия расторжения договора могут ограничивать возможность отказаться от услуг.</div>
+            <div class="preview-note safe"><strong>Понятное объяснение</strong>Сервис выделяет спорные формулировки и объясняет, почему их стоит проверить.</div>
+            <div class="preview-bottom"><span>Пример интерфейса</span><span class="preview-score">Анализ условий</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">О проекте</span>
+          <div class="section-copy">
+            <h2>Юридические вопросы не должны быть загадкой.</h2>
+            <p>No Catch помогает разобраться в документах: что в них написано, какие условия могут создать проблемы и что стоит обсудить до подписания.</p>
+            <p>Сложные формулировки сервис объясняет простыми словами.</p>
+          </div>
+        </div>
+        <div class="principles">
+          <article class="principle"><span class="principle-number">01</span><h3>Найти важное</h3><p>Выделить условия, которые требуют особого внимания.</p></article>
+          <article class="principle"><span class="principle-number">02</span><h3>Понять смысл</h3><p>Объяснить юридические формулировки обычными словами.</p></article>
+          <article class="principle"><span class="principle-number">03</span><h3>Знать, что спросить</h3><p>Подсказать, какие пункты стоит уточнить или обсудить.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Обратная связь</span>
+          <h2>Есть вопрос?</h2>
+          <p>Опиши ситуацию в нескольких предложениях и оставь контакт, по которому с тобой можно связаться.</p>
+          <div class="contact-aside"><span class="contact-mark">N</span><p>Контакт нужен только для ответа на твоё обращение.</p></div>
+        </div>
+        <form class="card form" id="contactForm">
+          <div class="form-top"><strong>Написать команде</strong><span>Все поля обязательны</span></div>
+          <label class="label" for="name">Как к тебе обращаться</label>
+          <input class="input" id="name" name="name" autocomplete="name" maxlength="100" placeholder="Имя" required>
+
+          <label class="label" for="contactField">Телефон или e-mail</label>
+          <input class="input" id="contactField" name="contact" type="text" autocomplete="email" maxlength="150" placeholder="Контакт для ответа" required>
+
+          <label class="label" for="message">Твой вопрос</label>
+          <textarea class="input" id="message" name="message" rows="5" maxlength="3000" placeholder="Что произошло и чем мы можем помочь?" required></textarea>
+
+          <div class="form-trap" aria-hidden="true">
+            <label for="companySite">Оставь это поле пустым</label>
+            <input id="companySite" name="companySite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn" type="submit">Отправить сообщение <span aria-hidden="true">↗</span></button>
+          <p class="hint">Отправляя форму, ты соглашаешься на обработку указанных данных для ответа на обращение. Не указывай в сообщении пароли и лишние персональные данные.</p>
+          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span>No Catch</a>
+      <small>Информация на сайте носит ознакомительный характер и не является юридическим заключением. Важные условия стоит проверить с квалифицированным юристом.</small>
+    </div>
+  </footer>
+
+  <script src="js/menu.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

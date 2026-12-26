@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="Проверь договор или оферту на рискованные условия и получи понятные объяснения.">
+  <title>No Catch — анализ договора</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/checker.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span>No Catch</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="checker.html" aria-current="page">Анализ</a>
+        <a href="index.html#about">О проекте</a>
+        <a href="index.html#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container checker">
+      <header class="intro">
+        <span class="eyebrow">Право РФ</span>
+        <h1>Проверь договор.<br>Пойми, на что соглашаешься.</h1>
+        <p class="lead">Вставь текст или прикрепи файл. No Catch выделит условия, которые могут быть рискованными, и объяснит их простыми словами.</p>
+      </header>
+
+      <div class="checker-layout">
+        <section class="card work-card" aria-labelledby="workTitle">
+          <h2 class="card-head" id="workTitle"><span>Анализ документа</span></h2>
+          <div class="card-body">
+            <div class="form-section">
+              <div class="section-label"><span>01</span> Сторона договора</div>
+              <label class="label" for="roleSide">С какой стороны проверять договор?</label>
+              <select class="input" id="roleSide">
+                <option value="auto">Не знаю / определить автоматически</option>
+                <option value="tenant">Арендатор</option>
+                <option value="landlord">Арендодатель</option>
+                <option value="client">Заказчик</option>
+                <option value="contractor">Исполнитель / подрядчик</option>
+                <option value="buyer">Покупатель</option>
+                <option value="seller">Продавец</option>
+              </select>
+            </div>
+
+            <div class="form-section">
+              <div class="section-label"><span>02</span> Содержание документа</div>
+              <label class="label" for="contractInput">Текст договора или оферты</label>
+              <textarea class="input" id="contractInput" rows="9" maxlength="25000" placeholder="Вставь сюда текст договора или оферты"></textarea>
+              <div class="field-meta"><span id="inputHint">Минимум 30 символов</span><span id="charCount">0 / 25 000</span></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-label"><span>03</span> Или прикрепи файл</div>
+              <div class="drop" id="dropZone">
+                <span class="drop-icon" aria-hidden="true">↑</span>
+                <strong>Перетащи документы в эту область</strong>
+                <button class="btn btn-outline" id="chooseFiles" type="button">Выбрать файлы</button>
+                <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,application/rtf" multiple hidden>
+                <p class="hint">PDF, DOCX, TXT или RTF · до 10 МБ каждый · максимум 5 файлов</p>
+              </div>
+              <ul class="file-list" id="fileList" aria-label="Прикреплённые файлы"></ul>
+              <p class="notice" id="attachmentNotice" hidden></p>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="checkBtn" type="button">Проверить договор <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-ghost" id="clearBtn" type="button">Очистить</button>
+              <button class="btn btn-ghost" id="copyFixesBtn" type="button" hidden>Скопировать правки</button>
+            </div>
+            <div class="privacy-note"><span class="privacy-mark" aria-hidden="true">◇</span><span>Файлы читаются в браузере, на сервер отправляется извлечённый текст. Перед отправкой убери из документа лишние личные данные и реквизиты.</span></div>
+            <p class="status" id="statusText" role="status" aria-live="polite"></p>
+            <div id="resultBox" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <aside class="side-note" aria-label="Как проходит проверка">
+          <div>
+            <h3>Как это работает</h3>
+            <ol>
+              <li>Добавь текст или файл договора.</li>
+              <li>Укажи свою сторону, если она известна.</li>
+              <li>Получи список спорных условий и пояснения.</li>
+            </ol>
+          </div>
+          <div class="side-rule"></div>
+          <div>
+            <h3>Перед отправкой</h3>
+            <p>Не загружай документы, если не готов передавать их текст для автоматического анализа. Результат сервиса не заменяет консультацию юриста.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span>No Catch</a>
+      <small>Сервис может ошибаться. Результат анализа не является юридическим заключением. Важные условия проверь с юристом.</small>
+    </div>
+  </footer>
+
+  <script src="js/menu.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/file-readers.js" defer></script>
+  <script src="js/checker.js" defer></script>
+</body>
+</html>
